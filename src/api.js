@@ -1,3 +1,4 @@
+import { fetchWithProxy } from "./http.js";
 import { sleep } from "./time.js";
 
 const API_URL = "https://www.sjgzf.cn/api/api/PStruct/QueryPRoomLst";
@@ -53,7 +54,7 @@ async function requestPage(page, rows = DEFAULT_PAGE_SIZE, onRetry = () => {}) {
 
   for (let attempt = 0; attempt <= RETRY_DELAYS_MS.length; attempt += 1) {
     try {
-      const response = await fetch(API_URL, {
+      const response = await fetchWithProxy(API_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",

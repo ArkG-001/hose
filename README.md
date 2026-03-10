@@ -8,7 +8,11 @@
 
 ## 安装与启动
 
-本项目没有第三方依赖，进入目录后可直接运行。
+先安装依赖：
+
+```bash
+npm install
+```
 
 如果项目根目录存在 `.env`，脚本启动时会自动读取其中的环境变量，便于本地调试通知配置。
 
@@ -59,6 +63,7 @@ cp .env.example .env
 - 时区为 `Asia/Shanghai`
 - 不发送成功通知
 - 发送失败通知
+- 不启用代理
 
 ### 构建镜像
 
@@ -133,6 +138,11 @@ https://api.telegram.org/bot<你的BOT_TOKEN>/getUpdates
 
 ```bash
 TZ=Asia/Shanghai
+FETCH_PROXY_URL=
+HTTP_PROXY=
+HTTPS_PROXY=
+ALL_PROXY=
+NO_PROXY=
 NOTIFY_ON_SUCCESS=false
 NOTIFY_ON_FAILURE=true
 NOTIFY_TIMEOUT_MS=10000
@@ -150,6 +160,9 @@ NOTIFY_WEBHOOK_HEADERS={"Authorization":"Bearer replace-me"}
 
 可选值：
 
+- `FETCH_PROXY_URL`：抓取与通知统一使用的代理地址，优先级最高，例如 `http://172.17.0.1:7890`
+- `HTTP_PROXY` / `HTTPS_PROXY` / `ALL_PROXY`：标准代理环境变量，未配置 `FETCH_PROXY_URL` 时使用
+- `NO_PROXY`：不走代理的域名列表，逗号分隔，例如 `localhost,127.0.0.1,.sjgzf.cn`
 - `TELEGRAM_MESSAGE_THREAD_ID`：Telegram 话题 ID，仅论坛群组需要
 - `NOTIFY_ON_SUCCESS`：是否发送成功通知
 - `NOTIFY_ON_FAILURE`：是否发送失败通知
@@ -176,6 +189,21 @@ Telegram 成功或失败通知会发送纯文本摘要，内容包括：
 - 失败时额外带 `phase`、`errorMessage`
 
 如果未配置 Telegram 或 webhook，则不会发送通知。
+
+### 代理配置
+
+如果服务器本身无法直连 Telegram，但已经在宿主机上准备好了 HTTP 代理，例如 `mihomo` 的 `7890` 端口，可以在 `.env` 中这样配置：
+
+```bash
+FETCH_PROXY_URL=http://172.17.0.1:7890
+NO_PROXY=localhost,127.0.0.1,.sjgzf.cn
+```
+
+说明：
+
+- `FETCH_PROXY_URL` 会同时作用于房源抓取请求和通知请求
+- `NO_PROXY` 可用于让国内站点继续直连，例如 `sjgzf.cn`
+- Docker 部署时 `docker-compose.yml` 会自动把这些变量传进容器
 
 ## 输出目录
 

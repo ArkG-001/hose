@@ -13,5 +13,9 @@
   },
   "engines": {
     "node": ">=18"
+  },
+  "dependencies": {
+    "node-fetch": "^3.3.2",
+    "proxy-agent": "^6.5.0"
   }
 }

@@ -7,7 +7,9 @@ ENV TZ=Asia/Shanghai
 
 RUN mkdir -p /app/data /app/logs
 
-COPY package.json ./
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
+
 COPY src ./src
 
 CMD ["npm", "run", "once"]

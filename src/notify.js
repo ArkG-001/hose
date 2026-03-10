@@ -1,3 +1,4 @@
+import { fetchWithProxy } from "./http.js";
 import { log } from "./logger.js";
 import { formatDisplayTime } from "./time.js";
 
@@ -95,7 +96,7 @@ async function postWebhook(payload) {
     return false;
   }
 
-  const response = await fetch(url, {
+  const response = await fetchWithProxy(url, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -133,7 +134,7 @@ async function sendTelegramMessage(text) {
     }
   }
 
-  const response = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+  const response = await fetchWithProxy(`https://api.telegram.org/bot${botToken}/sendMessage`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json"
