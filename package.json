@@ -1,0 +1,17 @@
+{
+  "name": "house-daily-watch",
+  "version": "1.0.0",
+  "description": "每日抓取松江公租房房源并生成新增房源报告",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node src/index.js",
+    "once": "node src/index.js --once",
+    "run-now": "node src/index.js --run-now",
+    "cron:print": "bash scripts/install-cron.sh --print",
+    "cron:install": "bash scripts/install-cron.sh --install"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

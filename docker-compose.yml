@@ -1,0 +1,21 @@
+services:
+  job:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: house-daily-watch:latest
+    init: true
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+      TELEGRAM_MESSAGE_THREAD_ID: ${TELEGRAM_MESSAGE_THREAD_ID:-}
+      NOTIFY_WEBHOOK_URL: ${NOTIFY_WEBHOOK_URL:-}
+      NOTIFY_WEBHOOK_HEADERS: ${NOTIFY_WEBHOOK_HEADERS:-}
+      NOTIFY_ON_SUCCESS: ${NOTIFY_ON_SUCCESS:-false}
+      NOTIFY_ON_FAILURE: ${NOTIFY_ON_FAILURE:-true}
+      NOTIFY_TIMEOUT_MS: ${NOTIFY_TIMEOUT_MS:-10000}
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    restart: "no"

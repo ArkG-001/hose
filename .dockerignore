@@ -1,0 +1,6 @@
+.git
+.cursor
+node_modules
+npm-debug.log*
+data
+logs
